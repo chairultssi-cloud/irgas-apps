@@ -1,0 +1,6 @@
+{
+  "name": "IRGAS FC - Official App",
+  "description": "Aplikasi Resmi IRGAS FC (Dadap Gg Assoy 2011) untuk Manajemen, Pemain, dan Member. Jadwal, Statistik, Absensi Realtime, Live Chat & Laporan Keuangan.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

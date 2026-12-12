@@ -1,0 +1,117 @@
+@import "tailwindcss";
+
+@theme {
+  --color-irgas-navy-950: #05081c;
+  --color-irgas-navy-900: #0a0f33;
+  --color-irgas-navy-850: #0d1442;
+  --color-irgas-navy-800: #10174b;
+  --color-irgas-navy-700: #162060;
+  --color-irgas-navy-600: #1d2a7d;
+  --color-irgas-gold-300: #fbf1d3;
+  --color-irgas-gold-400: #f0dc9e;
+  --color-irgas-gold-500: #daba6a;
+  --color-irgas-gold-600: #c5a04d;
+  --color-irgas-gold-700: #9e7e32;
+}
+
+@layer base {
+  body {
+    background: radial-gradient(circle at 50% -10%, #151d5c 0%, #0d1442 35%, #080c29 70%, #040615 100%) fixed;
+    color: #f8fafc;
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    overflow-x: hidden;
+    min-height: 100vh;
+  }
+}
+
+/* Smooth Tab Fade Transition */
+@keyframes tabFadeIn {
+  0% {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-tab-fade {
+  animation: tabFadeIn 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Authentic IRGAS Midnight Navy & Trophy Gold utilities */
+.bg-navy-grad {
+  background: linear-gradient(180deg, #070c24 0%, #10174b 50%, #050818 100%);
+}
+
+.bg-navy-card {
+  background: linear-gradient(145deg, rgba(16, 23, 75, 0.85) 0%, rgba(10, 15, 51, 0.95) 100%);
+  border: 1px solid rgba(218, 186, 106, 0.22);
+  backdrop-filter: blur(16px);
+  box-shadow: 0 10px 30px -10px rgba(5, 8, 24, 0.8);
+}
+
+.bg-navy-card-hover:hover {
+  background: linear-gradient(145deg, rgba(22, 32, 96, 0.92) 0%, rgba(13, 20, 64, 0.98) 100%);
+  border-color: rgba(218, 186, 106, 0.5);
+  box-shadow: 0 12px 35px -8px rgba(218, 186, 106, 0.15);
+}
+
+.bg-navy-header {
+  background: linear-gradient(90deg, #070c26 0%, #10174b 50%, #070c26 100%);
+  border-bottom: 1px solid rgba(218, 186, 106, 0.25);
+}
+
+.bg-navy-btn {
+  background: linear-gradient(135deg, #182570 0%, #10174b 100%);
+  color: #ffffff;
+  border: 1px solid rgba(218, 186, 106, 0.3);
+  transition: all 0.2s ease-in-out;
+}
+
+.bg-navy-btn:hover {
+  background: linear-gradient(135deg, #203194 0%, #151e5e 100%);
+  border-color: rgba(218, 186, 106, 0.6);
+  box-shadow: 0 4px 14px rgba(218, 186, 106, 0.2);
+}
+
+.bg-gold-btn {
+  background: linear-gradient(135deg, #e6cb82 0%, #daba6a 50%, #c5a04d 100%);
+  color: #070c26;
+  font-weight: 800;
+  transition: all 0.2s ease-in-out;
+  box-shadow: 0 4px 14px rgba(218, 186, 106, 0.35);
+}
+
+.bg-gold-btn:hover {
+  background: linear-gradient(135deg, #f0dc9e 0%, #e2c476 50%, #d4b056 100%);
+  box-shadow: 0 6px 20px rgba(218, 186, 106, 0.5);
+  transform: translateY(-1px);
+}
+
+.text-gold-grad {
+  background: linear-gradient(135deg, #ffffff 0%, #f7e7ba 40%, #daba6a 80%, #c5a04d 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Custom Sleek Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #080c26;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #1e2b7a;
+  border-radius: 9999px;
+  border: 1px solid rgba(218, 186, 106, 0.2);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #daba6a;
+}

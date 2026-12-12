@@ -1,0 +1,256 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "User profile with login credentials, approval status, role, permissions, and squad assignments",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "email": { "type": "string" },
+        "password": { "type": "string" },
+        "displayName": { "type": "string" },
+        "role": { "type": "string", "enum": ["admin", "management", "player", "member"] },
+        "status": { "type": "string", "enum": ["pending", "approved", "rejected"] },
+        "team": { "type": "string", "enum": ["irgas_a", "irgas_b", "management", "member"] },
+        "photoUrl": { "type": "string" },
+        "jerseyNumber": { "type": "number" },
+        "position": { "type": "string" },
+        "managementPosition": { "type": "string" },
+        "phone": { "type": "string" },
+        "requestedRole": { "type": "string" },
+        "notes": { "type": "string" },
+        "permissions": { "type": "object" },
+        "createdAt": { "type": "string" },
+        "approvedAt": { "type": "string" },
+        "approvedBy": { "type": "string" }
+      },
+      "required": ["uid", "email", "displayName", "role", "status"]
+    },
+    "PlayerProfile": {
+      "title": "PlayerProfile",
+      "description": "IRGAS FC squad player details, statistics, and position",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "jerseyNumber": { "type": "number" },
+        "position": { "type": "string", "enum": ["GK", "DF", "MF", "FW"] },
+        "team": { "type": "string", "enum": ["irgas_a", "irgas_b"] },
+        "phone": { "type": "string" },
+        "photoUrl": { "type": "string" },
+        "appearances": { "type": "number" },
+        "goals": { "type": "number" },
+        "assists": { "type": "number" },
+        "cleanSheets": { "type": "number" },
+        "isCaptain": { "type": "boolean" }
+      },
+      "required": ["id", "name", "jerseyNumber", "position", "team"]
+    },
+    "ClubSettings": {
+      "title": "ClubSettings",
+      "description": "Club configuration, logo, banners, and summary stats",
+      "type": "object",
+      "properties": {
+        "logoUrl": { "type": "string" },
+        "clubName": { "type": "string" },
+        "subTitle": { "type": "string" },
+        "foundedYear": { "type": "number" },
+        "homeBase": { "type": "string" },
+        "banners": { "type": "array" },
+        "totalPlayed": { "type": "number" },
+        "won": { "type": "number" },
+        "drawn": { "type": "number" },
+        "lost": { "type": "number" },
+        "goalsFor": { "type": "number" },
+        "goalsAgainst": { "type": "number" }
+      }
+    },
+    "MatchEvent": {
+      "title": "MatchEvent",
+      "description": "Match event containing 4 games, location, highlights, scores",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string" },
+        "date": { "type": "string" },
+        "time": { "type": "string" },
+        "location": { "type": "string" },
+        "status": { "type": "string", "enum": ["upcoming", "finished"] },
+        "matches": { "type": "array" },
+        "highlightSummary": { "type": "string" },
+        "highlightMedia": { "type": "string" },
+        "createdAt": { "type": "string" }
+      },
+      "required": ["id", "title", "date", "status"]
+    },
+    "AttendanceSession": {
+      "title": "AttendanceSession",
+      "description": "Realtime player attendance session for training or matchday",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string" },
+        "type": { "type": "string", "enum": ["latihan", "pertandingan", "lainnya"] },
+        "date": { "type": "string" },
+        "records": { "type": "object" },
+        "closed": { "type": "boolean" },
+        "createdAt": { "type": "string" }
+      },
+      "required": ["id", "title", "date"]
+    },
+    "PlayerPoll": {
+      "title": "PlayerPoll",
+      "description": "Player of the match polling accessible for vote by management and admin",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string" },
+        "matchId": { "type": "string" },
+        "options": { "type": "array" },
+        "status": { "type": "string", "enum": ["active", "closed"] },
+        "createdAt": { "type": "string" }
+      },
+      "required": ["id", "title", "options", "status"]
+    },
+    "Legend": {
+      "title": "Legend",
+      "description": "Irgas FC Legends photo and detailed history",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "era": { "type": "string" },
+        "position": { "type": "string" },
+        "achievements": { "type": "string" },
+        "bio": { "type": "string" },
+        "photoUrl": { "type": "string" }
+      },
+      "required": ["id", "name", "era"]
+    },
+    "NewsArticle": {
+      "title": "NewsArticle",
+      "description": "Club news, updates, announcements",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string" },
+        "date": { "type": "string" },
+        "author": { "type": "string" },
+        "category": { "type": "string" },
+        "content": { "type": "string" },
+        "imageUrl": { "type": "string" }
+      },
+      "required": ["id", "title", "content"]
+    },
+    "ManagementMember": {
+      "title": "ManagementMember",
+      "description": "Structure of management positions",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "order": { "type": "number" },
+        "position": { "type": "string" },
+        "name": { "type": "string" },
+        "phone": { "type": "string" },
+        "photoUrl": { "type": "string" },
+        "notes": { "type": "string" }
+      },
+      "required": ["id", "order", "position", "name"]
+    },
+    "FinanceRecord": {
+      "title": "FinanceRecord",
+      "description": "Financial transaction income or expense",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "type": { "type": "string", "enum": ["income", "expense"] },
+        "amount": { "type": "number" },
+        "category": { "type": "string" },
+        "description": { "type": "string" },
+        "date": { "type": "string" },
+        "receiptUrl": { "type": "string" },
+        "createdBy": { "type": "string" },
+        "createdAt": { "type": "string" }
+      },
+      "required": ["id", "type", "amount", "category", "date"]
+    },
+    "ChatMessage": {
+      "title": "ChatMessage",
+      "description": "Realtime live chat room message",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "senderId": { "type": "string" },
+        "senderName": { "type": "string" },
+        "senderRole": { "type": "string" },
+        "senderAvatar": { "type": "string" },
+        "text": { "type": "string" },
+        "imageUrl": { "type": "string" },
+        "timestamp": { "type": "number" }
+      },
+      "required": ["id", "senderId", "senderName", "text", "timestamp"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Master user profiles with credentials, approvals and roles"
+    },
+    "/admin_users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Synchronized folder for Admin accounts"
+    },
+    "/management_users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Synchronized folder for Management accounts"
+    },
+    "/player_users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Synchronized folder for Player accounts"
+    },
+    "/member_users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Synchronized folder for Member accounts"
+    },
+    "/players/{playerId}": {
+      "schema": { "$ref": "#/entities/PlayerProfile" },
+      "description": "Player squad profiles"
+    },
+    "/settings/{settingId}": {
+      "schema": { "$ref": "#/entities/ClubSettings" },
+      "description": "General settings and identity for IRGAS FC"
+    },
+    "/matches/{matchId}": {
+      "schema": { "$ref": "#/entities/MatchEvent" },
+      "description": "Match schedule and highlights"
+    },
+    "/attendance/{sessionId}": {
+      "schema": { "$ref": "#/entities/AttendanceSession" },
+      "description": "Realtime attendance sessions"
+    },
+    "/polls/{pollId}": {
+      "schema": { "$ref": "#/entities/PlayerPoll" },
+      "description": "Best player polling by management"
+    },
+    "/legends/{legendId}": {
+      "schema": { "$ref": "#/entities/Legend" },
+      "description": "Club legends showcase"
+    },
+    "/news/{newsId}": {
+      "schema": { "$ref": "#/entities/NewsArticle" },
+      "description": "Official club news articles"
+    },
+    "/management/{memberId}": {
+      "schema": { "$ref": "#/entities/ManagementMember" },
+      "description": "Structure of management positions"
+    },
+    "/finances/{recordId}": {
+      "schema": { "$ref": "#/entities/FinanceRecord" },
+      "description": "Financial income and expense records"
+    },
+    "/chat_messages/{messageId}": {
+      "schema": { "$ref": "#/entities/ChatMessage" },
+      "description": "Live chat room messages"
+    }
+  }
+}

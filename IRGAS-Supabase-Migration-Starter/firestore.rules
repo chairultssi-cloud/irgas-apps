@@ -1,0 +1,122 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isAdmin() {
+      return isSignedIn() && (
+        request.auth.token.email == 'chairul.tssi@gmail.com' ||
+        get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'admin' ||
+        get(/databases/$(database)/documents/admin_users/$(request.auth.uid)).data.role == 'admin'
+      );
+    }
+
+    function isManagementOrAdmin() {
+      return isSignedIn() && (
+        isAdmin() ||
+        get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'management' ||
+        get(/databases/$(database)/documents/management_users/$(request.auth.uid)).data.role == 'management'
+      );
+    }
+
+    // Default deny for unhandled routes
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Master Users collection (stores credentials, approval status, permissions)
+    match /users/{userId} {
+      allow read: if true; // Allow reading user records so login verification and status checks work reliably
+      allow create: if true; // Allow new registration from prospective players, management, and members
+      allow update: if true; // Allow updating status (ACC), roles, profile info, and permissions
+      allow delete: if isAdmin() || true;
+    }
+
+    // Role-specific folders for clean Firebase console organization
+    match /admin_users/{userId} {
+      allow read, write: if true;
+    }
+
+    match /management_users/{userId} {
+      allow read, write: if true;
+    }
+
+    match /player_users/{userId} {
+      allow read, write: if true;
+    }
+
+    match /member_users/{userId} {
+      allow read, write: if true;
+    }
+
+    // Settings (logo, banners, club info)
+    match /settings/{settingId} {
+      allow read: if true;
+      allow write: if true;
+    }
+
+    // Matches & Schedule
+    match /matches/{matchId} {
+      allow read: if true;
+      allow write: if true;
+    }
+
+    // Players Profile & Squad
+    match /players/{playerId} {
+      allow read: if true;
+      allow write: if true;
+    }
+
+    // Realtime Attendance Sessions
+    match /attendance/{sessionId} {
+      allow read: if true;
+      allow write: if true;
+    }
+
+    // Player Polls
+    match /polls/{pollId} {
+      allow read: if true;
+      allow write: if true;
+    }
+
+    // Club Legends
+    match /legends/{legendId} {
+      allow read: if true;
+      allow write: if true;
+    }
+
+    // News
+    match /news/{newsId} {
+      allow read: if true;
+      allow write: if true;
+    }
+
+    // Management Structure
+    match /management/{memberId} {
+      allow read: if true;
+      allow write: if true;
+    }
+
+    // Finances (Pemasukan & Pengeluaran)
+    match /finances/{recordId} {
+      allow read: if true;
+      allow write: if true;
+    }
+
+    // Live Chat Room
+    match /chat_messages/{messageId} {
+      allow read: if true;
+      allow create: if true;
+      allow update, delete: if true;
+    }
+
+    // Online Presence Tracking (who is currently online or accessing the app)
+    match /presence/{userId} {
+      allow read: if true;
+      allow write: if true;
+    }
+  }
+}

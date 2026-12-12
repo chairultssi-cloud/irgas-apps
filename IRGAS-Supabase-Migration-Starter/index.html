@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+    <title>IRGAS FC - Official App</title>
+    <meta name="description" content="Aplikasi Resmi IRGAS FC (Dadap Gg Assoy 2011) untuk Manajemen, Pemain, dan Member. Jadwal, Statistik, Absensi Realtime, Live Chat & Laporan Keuangan." />
+    <meta property="og:title" content="IRGAS FC - Official App" />
+    <meta property="og:description" content="Aplikasi Resmi IRGAS FC (Dadap Gg Assoy 2011) untuk Manajemen, Pemain, dan Member. Jadwal, Statistik, Absensi Realtime, Live Chat & Laporan Keuangan." />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#071330" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="IRGAS FC" />
+    <meta name="application-name" content="IRGAS FC" />
+    <!-- Favicon & Android PWA Icons -->
+    <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/irgas-icon-192.png" />
+    <link rel="icon" type="image/png" sizes="512x512" href="/irgas-icon-512.png" />
+    <!-- Apple Touch Icons for iPhone & iPad -->
+    <link rel="apple-touch-icon" href="/irgas-apple-touch-icon.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon-180x180.png" />
+    <link rel="apple-touch-icon" sizes="167x167" href="/apple-touch-icon-167x167.png" />
+    <link rel="apple-touch-icon" sizes="152x152" href="/apple-touch-icon-152x152.png" />
+    <link rel="apple-touch-icon" sizes="120x120" href="/apple-touch-icon-120x120.png" />
+    <!-- Web App Manifest -->
+    <link rel="manifest" href="/manifest.json" crossorigin="use-credentials" />
+    <script>
+      window.__PWA_DEFERRED_PROMPT__ = null;
+      window.addEventListener('beforeinstallprompt', function (e) {
+        e.preventDefault();
+        window.__PWA_DEFERRED_PROMPT__ = e;
+        window.dispatchEvent(new CustomEvent('pwa-prompt-ready'));
+      });
+      window.addEventListener('appinstalled', function () {
+        window.__PWA_DEFERRED_PROMPT__ = null;
+        window.dispatchEvent(new CustomEvent('pwa-installed'));
+      });
+      if ('serviceWorker' in navigator) {
+        navigator.serviceWorker.register('/sw.js', { scope: '/' }).catch(function (err) {
+          console.warn('Service Worker registration failed:', err);
+        });
+      }
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Teko:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  </head>
+  <body class="bg-[#040817] text-slate-100 antialiased select-none min-h-screen overflow-x-hidden">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
+
